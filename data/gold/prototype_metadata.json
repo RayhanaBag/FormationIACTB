@@ -1,0 +1,94 @@
+{
+  "status": "prototype Gold enrichi après réponses métier du 17/12/2026; PAS un système de recommandation en production",
+  "business_snapshot_ref": "2026-10-09",
+  "business_rules_date": "2026-12-17",
+  "candidate_grain": "benevole_id × association_id, un poste représentatif par paire",
+  "candidate_rows_snapshot_active": 43728,
+  "candidate_rows_active_associations_all_posts": 48283,
+  "candidate_rows_extended_unfiltered": 92922,
+  "candidate_volunteers": 911,
+  "active_snapshot_associations": 48,
+  "active_associations_with_any_post": 53,
+  "all_associations_with_posts": 102,
+  "total_associations_in_silver": 158,
+  "original_snapshot_posts": 150,
+  "full_catalogue_posts": 277,
+  "observed_positive_rows": 1705,
+  "department_coverage": {
+    "volunteers_explicit_department": 324,
+    "associations_explicit_department": 142,
+    "catalogues": {
+      "candidats_snapshot_sans_labels.csv": {
+        "MEME_DEPARTEMENT": 14256,
+        "NON_DETERMINABLE": 29472
+      },
+      "candidats_associations_actives_tous_postes.csv": {
+        "MEME_DEPARTEMENT": 15876,
+        "NON_DETERMINABLE": 32407
+      },
+      "candidats_catalogue_elargi_non_filtres.csv": {
+        "MEME_DEPARTEMENT": 30456,
+        "NON_DETERMINABLE": 62466
+      }
+    }
+  },
+  "positive_grain": "benevole_id × association_id × annee_orientation; consent to adviser proposal, not actual mission",
+  "historical_candidate_availability": "UNKNOWN",
+  "historical_negative_examples": 0,
+  "unobserved_candidate_labels": "NON_ETIQUETE",
+  "business_rules": {
+    "matching_constraints": "NO_HARD_EXCLUSION; type, mode, domain, audience not formally prioritized",
+    "vehicle_implies_licence": "Effective licence inferred if volunteer declares a vehicle, without modifying original flag",
+    "non_open_missions": "Can be offered; not excluded from extended exploratory catalogue",
+    "date_start_rule": "Compare to consultation date if date present; date ABSENT from supplied file, recurrent status NOT provable",
+    "geographical_proximity": "Match departments when both are explicitly known; otherwise unknown, never a hard exclusion or a metric distance. Source only has 31 vs unknown/outside31.",
+    "diversification": "Top 3-5 must contain distinct associations; no arbitrary quotas or scoring weights",
+    "human_override": "Adviser retains final decision",
+    "label_meaning": "Proposed by adviser AND approved by volunteer; not proof of actual mission",
+    "kpi": "Consent, matching explanation quality, association coverage/diversity"
+  },
+  "post_selection": "Equal count of type and mode matches, active-post status as TIE BREAK only, mobility compatibility as next tie break, then poste_id; exploratory, not validated ranking model",
+  "selected_post_leakage": "historical poste_id and orientations NEVER used for snapshot candidate generation",
+  "geographical_feature_policy": {
+    "source_columns": [
+      "benevoles.zone_residence",
+      "associations.zone_siege"
+    ],
+    "known_department_codes_in_current_extract": [
+      "31"
+    ],
+    "unknown_code": "inconnue_ou_hors31",
+    "unknown_comparison": null,
+    "same_department_means": "department-level signal only, not geographical distance",
+    "address_reconstruction": "PROHIBITED_WITH_CURRENT_EXTRACT"
+  },
+  "referential_integration": {
+    "status": "Mapping codes CTB reçu et vérifié le 17/12/2026, 11 référentiels en Silver",
+    "source": "parametres_ctb.zip / source déclarée backup/ctb_repo.sql",
+    "table_modes": "ref_modes_benevolat",
+    "numeric_codes": "Codes traités comme chaînes, zéros initiaux conservés",
+    "code_age_ambiguity": "tranches_age : code 003 pour ids 3 et 4 ; joindre par ID, pas par code",
+    "derived_features": [
+      "poste_type_libelle_reference",
+      "poste_mode_libelle_reference",
+      "association_domaine_libelle_reference",
+      "poste_publics_libelles_reference",
+      "souhait_mode_semaine",
+      "souhait_mode_weekend",
+      "souhait_mode_permanent",
+      "poste_mode_permanent_reference"
+    ],
+    "meaning": "Correspondances descriptives uniquement, sans priorité fixe ni exclusion automatique"
+  },
+  "warnings": [
+    "No mission start dates in supplied postes.csv: cannot compute availability relative to 2026-12-17.",
+    "Status columns reflect only 2026-10-09 and do not establish whether a mission is recurring.",
+    "Expanded catalogue includes 49 associations marked inactive in the dump; this is exploratory, NOT a list of verified candidates for immediate recommendation.",
+    "Department signal: only 31 is explicitly available. inconnue_ou_hors31 is NOT another department and cannot be mapped to an address or distance.",
+    "No volunteer preferences on domain or audience in the source files: affinity cannot be calculated for these dimensions.",
+    "Unselected/unobserved pairs are NOT verified negatives; no supervised performance is reported.",
+    "Historical 2022-2026 candidates and true start dates cannot be reconstructed from current snapshots.",
+    "No post-placement success, satisfaction feedback or historical exposure lists are available.",
+    "Age-range reference code 003 is duplicated; do not join age ranges on code."
+  ]
+}

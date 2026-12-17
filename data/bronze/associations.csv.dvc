@@ -1,0 +1,5 @@
+outs:
+- md5: d9f056a3bea29c3e11bd9f0d27246c39
+  size: 14554
+  hash: md5
+  path: associations.csv

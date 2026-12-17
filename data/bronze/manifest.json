@@ -1,0 +1,79 @@
+{
+  "batch_id": "ctb_20261009_45c9e74fa5ed",
+  "source_business_snapshot_date": "2026-10-09",
+  "source_case_document_date": "2026-12-15",
+  "run_generated_utc": "2026-12-17T11:14:19+00:00",
+  "hash_algorithm": "SHA-256",
+  "row_hash_definition": "SHA-256 of exact physical source row bytes including newline",
+  "immutability": "bronze files copied byte-for-byte from user archive; no changes",
+  "verification_json_supplied": false,
+  "files": {
+    "associations.csv": {
+      "sha256": "e82965375ee63025343a220adcae528ac864ac83a69281b151a84ee069360240",
+      "bytes": 14554,
+      "rows": 158,
+      "columns": [
+        "association_id",
+        "association_alias",
+        "domaine_code",
+        "domaine_libelle",
+        "taille_salaries",
+        "taille_benevoles",
+        "cotisation_benevole_demandee",
+        "zone_siege",
+        "statut_actuel"
+      ]
+    },
+    "benevoles.csv": {
+      "sha256": "5fcf6764579b61c873a2c710245356bc9aaa85377f82b2dbd78dc04418fbcffc",
+      "bytes": 68311,
+      "rows": 911,
+      "columns": [
+        "benevole_id",
+        "annee_accueil",
+        "types_souhaites",
+        "modes_souhaites",
+        "permis_conduire",
+        "type_permis",
+        "vehicule_personnel",
+        "experience_benevolat_declaree",
+        "zone_residence"
+      ]
+    },
+    "postes.csv": {
+      "sha256": "c8ceb7690695c6af7bb02f694c7550198ad03a0fcf4b7496eee150f2614645a0",
+      "bytes": 40825,
+      "rows": 277,
+      "columns": [
+        "poste_id",
+        "association_id",
+        "type_code",
+        "type_libelle",
+        "mode_code",
+        "mode_libelle",
+        "publics_codes",
+        "contact_public",
+        "competence_pro_souhaitee",
+        "permis_requis",
+        "type_permis_requis",
+        "vehicule_requis",
+        "formation_assuree",
+        "frais_rembourses",
+        "capacite_postes",
+        "statut_actuel"
+      ]
+    },
+    "orientations.csv": {
+      "sha256": "b1907ecb72906ded4ad466792bd12be0b31c935b513f37324fc539ee145fe0d8",
+      "bytes": 255424,
+      "rows": 1749,
+      "columns": [
+        "orientation_id",
+        "benevole_id",
+        "poste_id",
+        "association_id",
+        "annee_orientation"
+      ]
+    }
+  }
+}

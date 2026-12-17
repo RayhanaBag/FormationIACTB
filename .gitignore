@@ -1,0 +1,24 @@
+# --- Environnement Python ---
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Données (pseudonymisées) : versionnées par DVC, jamais par Git ---
+# Les fichiers data/** et outputs/** sont ignorés via les .gitignore générés par DVC.
+# Archive source remise par la formation : conservée localement, hors Git.
+*.zip
+
+# Stockage DVC local (remote "localstore") : jamais publié
+.dvc_storage/
+
+# --- Divers ---
+.vscode/
+*.log
+Thumbs.db
+.DS_Store
+
+# Rapport junit (contient le nom d hote) : regenerable
+reports/tests/junit.xml

@@ -1,0 +1,993 @@
+{
+  "nb_controles": 123,
+  "ok": 99,
+  "info": 24,
+  "alertes": 0,
+  "echecs_bloquants": 0,
+  "batch_id": "ctb_20261009_45c9e74fa5ed",
+  "types_inferes": {
+    "benevoles": {
+      "benevole_id": "identifiant pseudonymisé (hash)",
+      "annee_accueil": "année (entier)",
+      "types_souhaites": "multivalué (codes séparés par |)",
+      "modes_souhaites": "multivalué (codes séparés par |)",
+      "permis_conduire": "booléen 0/1",
+      "type_permis": "catégoriel texte (3 modalités)",
+      "vehicule_personnel": "booléen 0/1",
+      "experience_benevolat_declaree": "booléen 0/1",
+      "zone_residence": "catégoriel texte (2 modalités)"
+    },
+    "associations": {
+      "association_id": "identifiant pseudonymisé (hash)",
+      "association_alias": "catégoriel texte (158 modalités)",
+      "domaine_code": "catégoriel texte (20 modalités)",
+      "domaine_libelle": "catégoriel texte (20 modalités)",
+      "taille_salaries": "catégoriel texte (4 modalités)",
+      "taille_benevoles": "catégoriel texte (4 modalités)",
+      "cotisation_benevole_demandee": "booléen 0/1",
+      "zone_siege": "catégoriel texte (2 modalités)",
+      "statut_actuel": "booléen 0/1"
+    },
+    "postes": {
+      "poste_id": "identifiant pseudonymisé (hash)",
+      "association_id": "identifiant pseudonymisé (hash)",
+      "type_code": "code texte 3 chiffres (zéros initiaux)",
+      "type_libelle": "catégoriel texte (19 modalités)",
+      "mode_code": "code texte 3 chiffres (zéros initiaux)",
+      "mode_libelle": "catégoriel texte (3 modalités)",
+      "publics_codes": "multivalué (codes séparés par |)",
+      "contact_public": "booléen 0/1",
+      "competence_pro_souhaitee": "booléen 0/1",
+      "permis_requis": "booléen 0/1",
+      "type_permis_requis": "booléen 0/1",
+      "vehicule_requis": "booléen 0/1",
+      "formation_assuree": "booléen 0/1",
+      "frais_rembourses": "booléen 0/1",
+      "capacite_postes": "catégoriel texte (2 modalités)",
+      "statut_actuel": "booléen 0/1"
+    },
+    "orientations": {
+      "orientation_id": "identifiant pseudonymisé (hash)",
+      "benevole_id": "identifiant pseudonymisé (hash)",
+      "poste_id": "identifiant pseudonymisé (hash)",
+      "association_id": "identifiant pseudonymisé (hash)",
+      "annee_orientation": "année (entier)"
+    }
+  },
+  "controles": [
+    {
+      "controle": "bronze.benevoles.sha256_manifeste",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "5fcf6764579b61c8…",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.benevoles.volume",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 911,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.benevoles.colonnes",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 9,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.benevoles.pk_unique",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.benevoles.doublons_stricts_hors_pk",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": 277,
+      "detail": "lignes identiques sur toutes les colonnes hors clé (non supprimées ; information)"
+    },
+    {
+      "controle": "bronze.benevoles.cellules_vides",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.benevoles.bom_absent",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": "62656e",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.benevoles.fins_de_ligne",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": "CRLF",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.associations.sha256_manifeste",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "e82965375ee63025…",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.associations.volume",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 158,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.associations.colonnes",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 9,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.associations.pk_unique",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.associations.doublons_stricts_hors_pk",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": 0,
+      "detail": "lignes identiques sur toutes les colonnes hors clé (non supprimées ; information)"
+    },
+    {
+      "controle": "bronze.associations.cellules_vides",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.associations.bom_absent",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": "617373",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.associations.fins_de_ligne",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": "CRLF",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.postes.sha256_manifeste",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "c8ceb7690695c6af…",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.postes.volume",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 277,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.postes.colonnes",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 16,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.postes.pk_unique",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.postes.doublons_stricts_hors_pk",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": 17,
+      "detail": "lignes identiques sur toutes les colonnes hors clé (non supprimées ; information)"
+    },
+    {
+      "controle": "bronze.postes.cellules_vides",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.postes.bom_absent",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": "706f73",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.postes.fins_de_ligne",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": "CRLF",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.orientations.sha256_manifeste",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "b1907ecb72906ded…",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.orientations.volume",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 1749,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.orientations.colonnes",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 5,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.orientations.pk_unique",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.orientations.doublons_stricts_hors_pk",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": 0,
+      "detail": "lignes identiques sur toutes les colonnes hors clé (non supprimées ; information)"
+    },
+    {
+      "controle": "bronze.orientations.cellules_vides",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.orientations.bom_absent",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": "6f7269",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.orientations.fins_de_ligne",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": "CRLF",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.categorie_professionnelle.sha256",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "afe3093e1e8d4e10…",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.categorie_professionnelle.volume",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 5,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.domaines.sha256",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "3d68ee74ff2b561a…",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.domaines.volume",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 20,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.modes_benevolat.sha256",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "a009a9443fea26a7…",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.modes_benevolat.volume",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 16,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.mots_cles.sha256",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "c10f8ae294bf9241…",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.mots_cles.volume",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 18,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.niveau_etude.sha256",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "87d8418e3b62c267…",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.niveau_etude.volume",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 5,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.prescripteur.sha256",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "842a077faa011bf2…",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.prescripteur.volume",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 11,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.situation_sociale.sha256",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "07c62e311907a107…",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.situation_sociale.volume",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 6,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.types_poste.sha256",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "2cf3f952cbb1d203…",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.types_poste.volume",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 20,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.types_public.sha256",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "c859781cdcb5cda1…",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.types_public.volume",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 10,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.tranches_age.sha256",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "1f4f160eece25ed1…",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.tranches_age.volume",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 4,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.annees_cotisation.sha256",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "be2a4dfae0d68c21…",
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.annees_cotisation.volume",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 10,
+      "detail": ""
+    },
+    {
+      "controle": "bronze.parametres.tranches_age.code_003_ambigu_preserve",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": 2,
+      "detail": "ids 3 (40-55 ans) et 4 (>55 ans) partagent le code 003 : jointure par id uniquement"
+    },
+    {
+      "controle": "relation.orientations.benevole_id->benevoles",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "relation.orientations.poste_id->postes",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "relation.postes.association_id->associations",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "relation.orientations.association_id->associations",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "relation.orientations.association=association_du_poste",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "coherence.annee_orientation>=annee_accueil",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": {
+        "egale": 1742,
+        "posterieure": 7,
+        "anterieure": 0
+      },
+      "detail": ""
+    },
+    {
+      "controle": "coherence.annees_dans_2022_2026",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": [
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "detail": ""
+    },
+    {
+      "controle": "granularite.paires_benevole_association",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": 1705,
+      "detail": "1 749 événements -> 1 705 paires"
+    },
+    {
+      "controle": "granularite.triplets_benevole_association_annee",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": 1705,
+      "detail": ""
+    },
+    {
+      "controle": "doublons.orientation_meme_benevole_meme_poste",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": 0,
+      "detail": "événements répétés sur le même poste (conservés)"
+    },
+    {
+      "controle": "multivalue.benevoles.types_souhaites.jetons_vides",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "multivalue.benevoles.types_souhaites.doublons_internes",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "multivalue.benevoles.types_souhaites.codes_hors_referentiel",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": [],
+      "detail": ""
+    },
+    {
+      "controle": "multivalue.benevoles.modes_souhaites.jetons_vides",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "multivalue.benevoles.modes_souhaites.doublons_internes",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "multivalue.benevoles.modes_souhaites.codes_hors_referentiel",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": [],
+      "detail": ""
+    },
+    {
+      "controle": "multivalue.postes.publics_codes.jetons_vides",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "multivalue.postes.publics_codes.doublons_internes",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "multivalue.postes.publics_codes.codes_hors_referentiel",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": [],
+      "detail": ""
+    },
+    {
+      "controle": "referentiel.associations.domaine_code",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": [],
+      "detail": ""
+    },
+    {
+      "controle": "referentiel.postes.type_code",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": [],
+      "detail": ""
+    },
+    {
+      "controle": "referentiel.postes.mode_code",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": [],
+      "detail": ""
+    },
+    {
+      "controle": "booleen.benevoles.permis_conduire",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": {
+        "0": 596,
+        "1": 315
+      },
+      "detail": ""
+    },
+    {
+      "controle": "booleen.benevoles.vehicule_personnel",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": {
+        "0": 737,
+        "1": 174
+      },
+      "detail": ""
+    },
+    {
+      "controle": "booleen.benevoles.experience_benevolat_declaree",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": {
+        "0": 899,
+        "1": 12
+      },
+      "detail": ""
+    },
+    {
+      "controle": "booleen.associations.cotisation_benevole_demandee",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": {
+        "0": 83,
+        "1": 75
+      },
+      "detail": ""
+    },
+    {
+      "controle": "booleen.associations.statut_actuel",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": {
+        "0": 83,
+        "1": 75
+      },
+      "detail": ""
+    },
+    {
+      "controle": "booleen.postes.contact_public",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": {
+        "1": 205,
+        "0": 72
+      },
+      "detail": ""
+    },
+    {
+      "controle": "booleen.postes.competence_pro_souhaitee",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": {
+        "0": 189,
+        "1": 88
+      },
+      "detail": ""
+    },
+    {
+      "controle": "booleen.postes.permis_requis",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": {
+        "0": 252,
+        "1": 25
+      },
+      "detail": ""
+    },
+    {
+      "controle": "booleen.postes.vehicule_requis",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": {
+        "0": 260,
+        "1": 17
+      },
+      "detail": ""
+    },
+    {
+      "controle": "booleen.postes.formation_assuree",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": {
+        "0": 167,
+        "1": 110
+      },
+      "detail": ""
+    },
+    {
+      "controle": "booleen.postes.frais_rembourses",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": {
+        "0": 249,
+        "1": 28
+      },
+      "detail": ""
+    },
+    {
+      "controle": "booleen.postes.statut_actuel",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": {
+        "1": 151,
+        "0": 126
+      },
+      "detail": ""
+    },
+    {
+      "controle": "zones.benevoles",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": {
+        "inconnue_ou_hors31": 587,
+        "31": 324
+      },
+      "detail": ""
+    },
+    {
+      "controle": "zones.associations",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": {
+        "31": 142,
+        "inconnue_ou_hors31": 16
+      },
+      "detail": ""
+    },
+    {
+      "controle": "mobilite.vehicule_sans_permis",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": 16,
+      "detail": "règle métier 2 : permis réputé (inférence tracée en Silver, donnée source conservée)"
+    },
+    {
+      "controle": "codes.type_permis_0_non_documente",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": {
+        "0": 885,
+        "1": 23,
+        "2": 3
+      },
+      "detail": "sens du code 0 inconnu : non traduit"
+    },
+    {
+      "controle": "catalogue.capacite_postes",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": {
+        "1-9": 276,
+        "10-49": 1
+      },
+      "detail": "quasi constante"
+    },
+    {
+      "controle": "catalogue.modes_utilises_par_postes",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": [
+        "001",
+        "002",
+        "003"
+      ],
+      "detail": "souhaits 004-015 sans poste correspondant"
+    },
+    {
+      "controle": "silver.integrity_check",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "ok",
+      "detail": ""
+    },
+    {
+      "controle": "silver.foreign_key_check",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "silver.benevoles.volume",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 911,
+      "detail": ""
+    },
+    {
+      "controle": "silver.associations.volume",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 158,
+      "detail": ""
+    },
+    {
+      "controle": "silver.postes.volume",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 277,
+      "detail": ""
+    },
+    {
+      "controle": "silver.orientations.volume",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 1749,
+      "detail": ""
+    },
+    {
+      "controle": "silver.benevole_types_souhaites.volume=nb_jetons_bronze",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 1548,
+      "detail": ""
+    },
+    {
+      "controle": "silver.benevole_modes_souhaites.volume=nb_jetons_bronze",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 1301,
+      "detail": ""
+    },
+    {
+      "controle": "silver.poste_publics.volume=nb_jetons_bronze",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 355,
+      "detail": ""
+    },
+    {
+      "controle": "tracabilite.benevoles.empreinte_ligne_bronze",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "tracabilite.benevoles.batch_id",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "ctb_20261009_45c9e74fa5ed",
+      "detail": ""
+    },
+    {
+      "controle": "tracabilite.associations.empreinte_ligne_bronze",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "tracabilite.associations.batch_id",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "ctb_20261009_45c9e74fa5ed",
+      "detail": ""
+    },
+    {
+      "controle": "tracabilite.postes.empreinte_ligne_bronze",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "tracabilite.postes.batch_id",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "ctb_20261009_45c9e74fa5ed",
+      "detail": ""
+    },
+    {
+      "controle": "tracabilite.orientations.empreinte_ligne_bronze",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 0,
+      "detail": ""
+    },
+    {
+      "controle": "tracabilite.orientations.batch_id",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": "ctb_20261009_45c9e74fa5ed",
+      "detail": ""
+    },
+    {
+      "controle": "silver.ref_modes_benevolat.codes_texte_3_chiffres",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 16,
+      "detail": ""
+    },
+    {
+      "controle": "silver.ref_types_poste.codes_texte_3_chiffres",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 20,
+      "detail": ""
+    },
+    {
+      "controle": "silver.ref_types_public.codes_texte_3_chiffres",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 10,
+      "detail": ""
+    },
+    {
+      "controle": "silver.ref_domaines.codes_texte_3_chiffres",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 20,
+      "detail": ""
+    },
+    {
+      "controle": "silver.ref_tranches_age.code_003_deux_ids",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": 2,
+      "detail": ""
+    },
+    {
+      "controle": "silver.v_benevole_mobilite_metier.permis_deduit",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 16,
+      "detail": ""
+    },
+    {
+      "controle": "silver.benevoles.permis_conduire_source_preserve",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 16,
+      "detail": ""
+    },
+    {
+      "controle": "silver.v_benevole_departement.31",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 324,
+      "detail": ""
+    },
+    {
+      "controle": "silver.v_benevole_departement.inconnu_reste_null",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 587,
+      "detail": ""
+    },
+    {
+      "controle": "silver.v_association_departement.31",
+      "statut": "OK",
+      "bloquant": true,
+      "valeur": 142,
+      "detail": ""
+    },
+    {
+      "controle": "silver.quality_events.total",
+      "statut": "INFO",
+      "bloquant": false,
+      "valeur": {
+        "CAR_WITHOUT_LICENSE": 16,
+        "LICENSE_REQUIRED_TYPE_UNSPECIFIED": 25,
+        "LICENSE_TYPE_WITHOUT_LICENSE": 2,
+        "LICENSE_WITH_UNSPECIFIED_TYPE": 291,
+        "ORIENT_LICENSE_CONFLICT": 74,
+        "ORIENT_MODE_NOT_WISHED": 53,
+        "ORIENT_TYPE_NOT_WISHED": 18,
+        "ORIENT_VEHICLE_CONFLICT": 84,
+        "VEHICLE_REQUIRED_LICENSE_NOT_FLAGGED": 7
+      },
+      "detail": ""
+    }
+  ]
+}

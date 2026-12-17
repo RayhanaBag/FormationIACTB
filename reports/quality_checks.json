@@ -1,0 +1,35 @@
+{
+  "batch_id": "ctb_20261009_45c9e74fa5ed",
+  "blocking_errors": [],
+  "warning_counts": {
+    "CAR_WITHOUT_LICENSE": 16,
+    "LICENSE_REQUIRED_TYPE_UNSPECIFIED": 25,
+    "LICENSE_TYPE_WITHOUT_LICENSE": 2,
+    "LICENSE_WITH_UNSPECIFIED_TYPE": 291,
+    "ORIENT_LICENSE_CONFLICT": 74,
+    "ORIENT_MODE_NOT_WISHED": 53,
+    "ORIENT_TYPE_NOT_WISHED": 18,
+    "ORIENT_VEHICLE_CONFLICT": 84,
+    "VEHICLE_REQUIRED_LICENSE_NOT_FLAGGED": 7
+  },
+  "warning_total": 570,
+  "silver_row_counts": {
+    "associations": 158,
+    "benevoles": 911,
+    "postes": 277,
+    "orientations": 1749,
+    "benevole_types_souhaites": 1548,
+    "benevole_modes_souhaites": 1301,
+    "poste_publics": 355
+  },
+  "foreign_key_integrity": [],
+  "orientations_association_mismatch": 0,
+  "unique_volunteer_association_pairs": 1705,
+  "ingestion_snapshot_note": "statut_actuel is a 2026-10-09 snapshot, not historical availability",
+  "modeling_note": "No negative labels: unobserved orientation != rejected candidate",
+  "business_rule_license_inferred_from_vehicle_count": 16,
+  "business_rule_license_source_preserved": true,
+  "geo_department_volunteers_known": 324,
+  "geo_department_associations_known": 142,
+  "geo_department_rule": "Le numéro 31 est extrait tel quel; inconnue_ou_hors31 n’est PAS un numéro de département et reste NULL."
+}

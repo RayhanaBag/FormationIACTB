@@ -1,0 +1,39 @@
+{
+  "methode": "baseline_metier_v1_production",
+  "statut": "HYPOTHESE_EXPERIMENTALE - suggestions à valider par un conseiller",
+  "parametres": {
+    "w_type": 1.0,
+    "w_mode": 1.0,
+    "w_mobilite": 0.5,
+    "w_departement": 0.5,
+    "w_statut": 0.25,
+    "use_statut": true,
+    "penalite_domaine": 0.25,
+    "k_min": 3,
+    "k_max": 5,
+    "seed": "ctb-2026-12-17",
+    "catalogue": "associations_actives_tous_postes",
+    "nom": "baseline_metier_v1_production"
+  },
+  "catalogue": "associations_actives_tous_postes",
+  "n_associations_catalogue": 53,
+  "n_benevoles": 911,
+  "n_lignes": 4555,
+  "taille_liste": {
+    "5": 911
+  },
+  "couverture_associations": 0.9622641509433962,
+  "nb_associations_recommandees": 51,
+  "part_top5_associations_dans_expositions": 0.3154774972557629,
+  "domaines_distincts_moyen_par_liste": 4.424807903402854,
+  "part_recos_avec_type_match": 0.9475301866081229,
+  "part_recos_avec_mode_match": 0.9951701427003293,
+  "part_recos_sans_aucune_correspondance_type_mode": 0.0,
+  "part_recos_meme_departement": 0.35543358946212955,
+  "part_recos_avec_ex_aequo": 0.9802414928649835,
+  "nb_moyen_ex_aequo_rang1": 11.320526893523601,
+  "part_recos_departement_non_determinable": 0.6445664105378704,
+  "part_recos_poste_inactif_snapshot": 0.019758507135016465,
+  "part_recos_mobilite_a_verifier": 0.010757409440175631,
+  "part_rang1_score_max_theorique": 0.3512623490669594
+}

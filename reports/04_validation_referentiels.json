@@ -1,0 +1,46 @@
+{
+  "source": "backup/ctb_repo.sql (source déclarée par l’archive de paramètres du 17/12/2026)",
+  "codes_reference_sha256_validated": true,
+  "n_referentiels": 11,
+  "counts": {
+    "annees_cotisation": 10,
+    "categorie_professionnelle": 5,
+    "domaines": 20,
+    "modes_benevolat": 16,
+    "mots_cles": 18,
+    "niveau_etude": 5,
+    "prescripteur": 11,
+    "situation_sociale": 6,
+    "tranches_age": 4,
+    "types_poste": 20,
+    "types_public": 10
+  },
+  "duplicate_codes": {
+    "tranches_age": {
+      "003": 2
+    }
+  },
+  "normalization_codes": "Codes texte, zéros initiaux conservés ; tranches_age jointure par id uniquement",
+  "reference_crosscheck": {
+    "association_domaine_non_reference": 0,
+    "poste_type_non_reference": 0,
+    "poste_mode_non_reference": 0,
+    "souhait_type_non_reference": 0,
+    "souhait_mode_non_reference": 0,
+    "poste_public_non_reference": 0,
+    "poste_type_libelle_ecart": 0,
+    "poste_mode_libelle_ecart": 0,
+    "association_domaine_libelle_ecart": 0
+  },
+  "notable_mappings": {
+    "001": "Poste Permanent (missions récurrentes) dans modes_benevolat",
+    "004": "Collectes alimentaires semaine dans modes_benevolat",
+    "005": "Collectes alimentaires week-end dans modes_benevolat",
+    "016": "Coopérateur (Actionnaire de la coopérative) dans modes_benevolat"
+  },
+  "caveats": [
+    "Le mode Poste Permanent renseigne un type de poste, pas la disponibilité actuelle ni une date de début.",
+    "Le code tranches_age=003 est non unique: IDs 3 et 4.",
+    "Les référentiels ne contiennent aucune adresse, date de mission, ni accord/refus historique supplémentaire."
+  ]
+}

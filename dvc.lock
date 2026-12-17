@@ -1,0 +1,311 @@
+schema: '2.0'
+stages:
+  silver:
+    cmd: python scripts/build_bronze_silver.py && python 
+      scripts/integrer_referentiels.py
+    deps:
+    - path: data/bronze/associations.csv
+      hash: md5
+      md5: d9f056a3bea29c3e11bd9f0d27246c39
+      size: 14554
+    - path: data/bronze/benevoles.csv
+      hash: md5
+      md5: 67f90c490194e5750fe4706bf67201cf
+      size: 68311
+    - path: data/bronze/orientations.csv
+      hash: md5
+      md5: 98d57556302710b348312ece3db6666b
+      size: 255424
+    - path: data/bronze/parametres
+      hash: md5
+      md5: b97d5251301be4c5acc76e16f838d995.dir
+      size: 8140
+      nfiles: 13
+    - path: data/bronze/postes.csv
+      hash: md5
+      md5: 063bfff090306fd12224f438cb854e2e
+      size: 40825
+    - path: scripts/build_bronze_silver.py
+      hash: md5
+      md5: 2e91e9af4c92f0c54492b10f91265d61
+      size: 16057
+    - path: scripts/integrer_referentiels.py
+      hash: md5
+      md5: c4d638efd36a47ddaf254b542b113bcd
+      size: 9350
+    outs:
+    - path: data/bronze/manifest.json
+      hash: md5
+      md5: 6b0c7defc7efeef063d44c6f139e9ce9
+      size: 2217
+    - path: data/silver
+      hash: md5
+      md5: e9b0c1a01274e8d68de02ad85ce0aece.dir
+      size: 2806337
+      nfiles: 26
+    - path: reports/04_validation_referentiels.json
+      hash: md5
+      md5: ae91bd00d3b6c3d69533f7a3ba321ef4
+      size: 1646
+    - path: reports/quality_checks.json
+      hash: md5
+      md5: 56ad4d0b930d204aa971bc8230b7f48a
+      size: 1324
+  qualite_bronze_silver:
+    cmd: python scripts/quality_report_bronze_silver.py
+    deps:
+    - path: data/bronze/associations.csv
+      hash: md5
+      md5: d9f056a3bea29c3e11bd9f0d27246c39
+      size: 14554
+    - path: data/bronze/benevoles.csv
+      hash: md5
+      md5: 67f90c490194e5750fe4706bf67201cf
+      size: 68311
+    - path: data/bronze/manifest.json
+      hash: md5
+      md5: 6b0c7defc7efeef063d44c6f139e9ce9
+      size: 2217
+    - path: data/bronze/orientations.csv
+      hash: md5
+      md5: 98d57556302710b348312ece3db6666b
+      size: 255424
+    - path: data/bronze/parametres
+      hash: md5
+      md5: b97d5251301be4c5acc76e16f838d995.dir
+      size: 8140
+      nfiles: 13
+    - path: data/bronze/postes.csv
+      hash: md5
+      md5: 063bfff090306fd12224f438cb854e2e
+      size: 40825
+    - path: data/silver/ctb_silver.sqlite
+      hash: md5
+      md5: 8e75911a4efefafb6398720a9b2797fc
+      size: 1613824
+    - path: scripts/quality_report_bronze_silver.py
+      hash: md5
+      md5: 71d11b15ae12f369ff6b2249b70bf72e
+      size: 13917
+    outs:
+    - path: reports/05_qualite_bronze_silver.json
+      hash: md5
+      md5: 0d6e523d8c31916401345cb964743ade
+      size: 24130
+    - path: reports/05_qualite_bronze_silver.md
+      hash: md5
+      md5: 6651bb1aa31f23ddc0a6692bd2759e17
+      size: 12527
+  gold_prototype:
+    cmd: python scripts/build_gold_prototype.py && python 
+      scripts/check_outputs.py
+    deps:
+    - path: data/silver/ctb_silver.sqlite
+      hash: md5
+      md5: 8e75911a4efefafb6398720a9b2797fc
+      size: 1613824
+    - path: scripts/build_gold_prototype.py
+      hash: md5
+      md5: d90bc22da1dac36d2cdf8ac31175f59b
+      size: 15359
+    - path: scripts/check_outputs.py
+      hash: md5
+      md5: 0e336ce1fdc2b3bbc6f301468cc0679a
+      size: 5426
+    - path: scripts/geo_departement.py
+      hash: md5
+      md5: 3d32503b8064bb88a2484d746d8b17be
+      size: 1205
+    outs:
+    - path: data/gold/candidats_associations_actives_tous_postes.csv
+      hash: md5
+      md5: beb6f513feb26eb52ce1fa9dddcacaed
+      size: 16642039
+    - path: data/gold/candidats_catalogue_elargi_non_filtres.csv
+      hash: md5
+      md5: 03f0212558fa89b710dbbe7f326a2d6f
+      size: 31774284
+    - path: data/gold/candidats_snapshot_sans_labels.csv
+      hash: md5
+      md5: 126735a679f3ff980b2b37841cf433af
+      size: 15039633
+    - path: data/gold/choix_observes_positifs.csv
+      hash: md5
+      md5: 6a7b976044fb6fc51c36de1abd7d4d9d
+      size: 220072
+    - path: data/gold/prototype_metadata.json
+      hash: md5
+      md5: f07a15b4a3991f8fe80f3c310710d495
+      size: 5216
+  gold_canonique:
+    cmd: python scripts/build_gold_canonique.py
+    deps:
+    - path: data/silver/ctb_silver.sqlite
+      hash: md5
+      md5: 8e75911a4efefafb6398720a9b2797fc
+      size: 1613824
+    - path: scripts/build_gold_canonique.py
+      hash: md5
+      md5: 3c8427e3766f1fddadc10c2de2edee3b
+      size: 10897
+    - path: scripts/geo_departement.py
+      hash: md5
+      md5: 3d32503b8064bb88a2484d746d8b17be
+      size: 1205
+    - path: src/ctb/features
+      hash: md5
+      md5: c32f4498cb96712a862ee7ebac9c42bb.dir
+      size: 63398
+      nfiles: 6
+    - path: src/ctb/geo.py
+      hash: md5
+      md5: e36298c91b2056670aab52df0095ab8a
+      size: 760
+    - path: src/ctb/silver.py
+      hash: md5
+      md5: c68edac0c8313f149a48119c12f31464
+      size: 1821
+    - path: src/ctb/utils.py
+      hash: md5
+      md5: 94b40d573cdc3def9f114384062646c0
+      size: 1851
+    params:
+      configs/ranking.yaml:
+        departage:
+          graine: ctb-2026-12-17
+        evaluation.split:
+          train_annees:
+          - 2022
+          - 2023
+          - 2024
+          validation_annees:
+          - 2025
+          test_annees:
+          - 2026
+    outs:
+    - path: data/gold/canonique
+      hash: md5
+      md5: ac98ccd2b2d62bb44bab264d3ace2284.dir
+      size: 36639333
+      nfiles: 4
+    - path: docs/dictionnaires/dictionnaire_features.md
+      hash: md5
+      md5: 401b5ba2dd9aa8c037af798e45b9cbcd
+      size: 18650
+  baseline:
+    cmd: python scripts/run_baseline.py
+    deps:
+    - path: data/silver/ctb_silver.sqlite
+      hash: md5
+      md5: 8e75911a4efefafb6398720a9b2797fc
+      size: 1613824
+    - path: scripts/run_baseline.py
+      hash: md5
+      md5: 575eb08f718d9696b4fbd8d601157afb
+      size: 6994
+    - path: src/ctb/features
+      hash: md5
+      md5: c32f4498cb96712a862ee7ebac9c42bb.dir
+      size: 63398
+      nfiles: 6
+    - path: src/ctb/ranking
+      hash: md5
+      md5: 249876001832f80c17af400aa239b2a3.dir
+      size: 27111
+      nfiles: 4
+    params:
+      configs/ranking.yaml:
+        diversite:
+          penalite_domaine_repete: 0.25
+        liste:
+          k_min: 3
+          k_max: 5
+        poids:
+          type_match: 1.0
+          mode_match: 1.0
+          mobilite_compatible: 0.5
+          meme_departement: 0.5
+          statut_snapshot_actif: 0.25
+        production:
+          catalogue: associations_actives_tous_postes
+          utiliser_statut_snapshot: true
+    outs:
+    - path: outputs/exemples_classement.md
+      hash: md5
+      md5: 13345af2979bd950877a05be3343013a
+      size: 7541
+    - path: outputs/recommandations_baseline.csv
+      hash: md5
+      md5: 3abaf5826e8e54983d5bee31a5953918
+      size: 3240304
+    - path: reports/baseline/resume_baseline.json
+      hash: md5
+      md5: 1834b9f9c346032293b5966c6fa39279
+      size: 1406
+  evaluation:
+    cmd: python scripts/evaluate_baseline.py
+    deps:
+    - path: data/gold/canonique
+      hash: md5
+      md5: ac98ccd2b2d62bb44bab264d3ace2284.dir
+      size: 36639333
+      nfiles: 4
+    - path: data/silver/ctb_silver.sqlite
+      hash: md5
+      md5: 8e75911a4efefafb6398720a9b2797fc
+      size: 1613824
+    - path: scripts/evaluate_baseline.py
+      hash: md5
+      md5: 904408c0f89cb7e5f8c5b217cda9074d
+      size: 2923
+    - path: src/ctb/evaluation
+      hash: md5
+      md5: 685c560c50e043b00ad60c844d9aaa95.dir
+      size: 36342
+      nfiles: 6
+    - path: src/ctb/ranking
+      hash: md5
+      md5: 249876001832f80c17af400aa239b2a3.dir
+      size: 27111
+      nfiles: 4
+    params:
+      configs/ranking.yaml:
+        diversite:
+          penalite_domaine_repete: 0.25
+        evaluation:
+          catalogue: elargi
+          utiliser_statut_snapshot: false
+          split:
+            train_annees:
+            - 2022
+            - 2023
+            - 2024
+            validation_annees:
+            - 2025
+            test_annees:
+            - 2026
+          ks:
+          - 3
+          - 5
+          bootstrap_iterations: 1000
+          bootstrap_graine: 20261217
+          metrique_selection: recall_at_5
+        poids:
+          type_match: 1.0
+          mode_match: 1.0
+          mobilite_compatible: 0.5
+          meme_departement: 0.5
+          statut_snapshot_actif: 0.25
+    outs:
+    - path: reports/evaluation/metriques.csv
+      hash: md5
+      md5: 51f436786ddf88fb310fc37b0deb6841
+      size: 2233
+    - path: reports/evaluation/metriques_par_decision.csv
+      hash: md5
+      md5: d62d3c9aa1541ccb01e5568f84bb398c
+      size: 176460
+    - path: reports/evaluation/resultats_evaluation.json
+      hash: md5
+      md5: 8d372c3c7e257adc6f50c13c9d63dcdc
+      size: 14597

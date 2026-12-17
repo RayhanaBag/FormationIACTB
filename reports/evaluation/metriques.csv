@@ -1,0 +1,12 @@
+methode,split,n_decisions,n_benevoles,eligible_selection,note,recall_at_3,recall_norm_at_3,precision_obs_at_3,hit_at_3,ndcg_at_3,recall_at_5,recall_norm_at_5,precision_obs_at_5,hit_at_5,ndcg_at_5,couverture_associations_at_5,nb_associations_recommandees_at_5,part_top5_associations_at_5,gini_expositions_at_5,diversite_domaines_intra_liste_at_5
+B0_type_mode,validation,187,187,True,,0.1684,0.1702,0.1052,0.2781,0.1485,0.2625,0.2625,0.107,0.4332,0.1964,0.9608,98.0,0.1679,0.4618,0.7957
+B1_type_mode_mobilite,validation,187,187,True,,0.1898,0.1916,0.1194,0.3155,0.1675,0.2812,0.2812,0.1134,0.4385,0.2136,0.9412,96.0,0.1701,0.486,0.7872
+B2_plus_departement,validation,187,187,True,,0.1916,0.1934,0.1212,0.3155,0.1691,0.2812,0.2812,0.1134,0.4439,0.2143,0.9412,96.0,0.1711,0.4921,0.7914
+B3_plus_diversite,validation,187,187,True,,0.1809,0.1827,0.1123,0.2941,0.1602,0.2696,0.2696,0.1027,0.4171,0.2032,0.9314,95.0,0.2043,0.5116,0.9743
+DIAG_fuite_statut_snapshot,validation,187,187,False,fuite temporelle : statut au 09/10/2026,0.2629,0.2647,0.164,0.4011,0.2314,0.3619,0.3619,0.1401,0.5348,0.2795,0.6667,68.0,0.2963,0.6954,0.9444
+REF_popularite_train,validation,187,187,False,"nb de décisions positives par association, calculé sur le train uniquement",0.2878,0.2941,0.1961,0.5134,0.2701,0.424,0.4246,0.1786,0.6417,0.3359,0.049,5.0,1.0,0.951,0.6
+REF_aleatoire_analytique,validation,187,187,False,Espérance exacte d'un tirage uniforme de k associations distinctes,0.0294,0.0304,0.0214,0.0632,,0.049,0.0491,0.0214,0.1036,,,,,,
+B1_type_mode_mobilite,test,126,126,True,,0.2249,0.2275,0.127,0.3254,0.1989,0.3228,0.3228,0.1159,0.4603,0.2466,0.951,97.0,0.1746,0.4741,0.773
+DIAG_fuite_statut_snapshot,test,126,126,False,fuite temporelle : statut au 09/10/2026,0.3347,0.3373,0.2011,0.4841,0.3067,0.4544,0.4544,0.1683,0.6429,0.363,0.6667,68.0,0.2937,0.6845,0.9429
+REF_popularite_train,test,126,126,False,"nb de décisions positives par association, calculé sur le train uniquement",0.334,0.3373,0.2169,0.5397,0.3225,0.5417,0.5417,0.2063,0.7381,0.4206,0.049,5.0,1.0,0.951,0.6
+REF_aleatoire_analytique,test,126,126,False,Espérance exacte d'un tirage uniforme de k associations distinctes,0.0294,0.0297,0.0196,0.058,,0.049,0.049,0.0196,0.0955,,,,,,

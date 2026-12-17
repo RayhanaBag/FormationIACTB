@@ -1,0 +1,24 @@
+# CTB — Réponses métier validées le 17 décembre 2026
+
+**Provenance :** réponses transmises par l'utilisateur au nom du métier, en réponse aux dix questions de clarification. Ces éléments font foi pour l'implémentation pédagogique ; ils ne changent jamais les octets du Bronze.
+
+| # | Règle métier validée | Conséquence Silver / Gold | Limitation ou attente |
+|---|---|---|---|
+| 1 | Aucun critère type/mode/domaine/public n'est intrinsèquement obligatoire ou préférentiel. | Aucun filtre éliminatoire ni pondération de priorité affirmée. Conserver les correspondances comme signaux d'affinité, non comme obligation. | Un ordre de classement choisi pour l'exploration n'est pas une hiérarchie métier validée. |
+| 2 | Permis/véhicule = atouts, sans exclusion. Déclaration de véhicule sans permis = erreur de saisie du permis, personne réputée autorisée à conduire. | `permis_effectif_metier = permis_conduire OU vehicule_personnel` ; `permis_deduit_du_vehicule` signale la correction dérivée, sans écraser `permis_conduire`. Les contraintes de mobilité sont des signaux souples. | Ne pas inférer un type de permis précis. 16 cas directement concernés. |
+| 3 | Consulter la date de début d'une mission : date >= date de consultation est un indicateur de disponibilité ; date absente peut correspondre à une récurrence ; une mission non ouverte peut quand même être proposée. | Ne pas rejeter automatiquement les postes inactifs dans le catalogue exploratoire. Prévoir des attributs de statut et disponibilité non vérifiée. | `postes.csv` ne comporte **aucune date de début**, ni preuve de récurrence. Les statuts sont ceux du 09/10/2026, pas du 17/12/2026. |
+| 4 | Orientation enregistrée = proposition du conseiller **et accord du bénévole**. | Etiquette positive = accord à la proposition. | Ce point clarifie et remplace la formulation conservatrice de la consigne pédagogique ; ne démontre ni présence ni réussite de mission. |
+| 5 | Le conseiller s'appuie sur la proximité du **siège social**, l'adéquation aux souhaits, type de mission, public, activité et son expertise. | Features de type et mode ; attributs poste/public et domaine d'association conservés, détails explicables. | Pas de souhait individuel explicite sur le public ou le domaine dans ces quatre CSV ; pas d'algorithme de jugement du conseiller. |
+| 6 | Un mapping externe détaillé des modes sera fourni. | Préserver les codes et libellés existants sans inventer d'équivalence. | **En attente du document.** |
+| 7 | La proximité est importante. | Conserver seulement l'indicateur de zone disponible, sans le faire passer pour une distance. | `zone_residence` / `zone_siege` ne donnent que `31` ou `inconnue_ou_hors31`. Impossible de calculer des kilomètres. |
+| 8 | Il n'existe pas d'historisation des postes proposés et de leur disponibilité passée. | Les associations non choisies restent **non étiquetées**, jamais des rejets avérés. | Pas d'évaluation historique honnête à partir d'une liste de candidats reconstituée a posteriori. |
+| 9 | Diversifier les associations proposées. | Une seule proposition par association dans la liste finale de 3 à 5. Mesurer la couverture. | Aucun quota de diversité ni pénalité quantitative validés. |
+| 10 | Succès = accord du bénévole, pertinence par rapport à ses critères et couverture des associations. Aucun questionnaire de satisfaction aujourd'hui ; améliorations futures possibles. | KPI définis en conception ; instrumentation à prévoir pour suivre propositions affichées, accord / refus, critères et satisfaction ultérieure. | L'existant ne contient ni listes exposées non choisies ni refus ; impossible de calculer un taux d'accord complet. |
+
+## Points techniques prioritaires
+
+1. Distinguer **statut actuel (photo 09/10/2026)**, **date de démarrage (absente)**, **récurrence (inconnue)** et **possibilité de proposition par le conseiller**. Il n'existe aucune source permettant d'affirmer la disponibilité à la date du jour.
+2. Maintenir 1 749 événements d'orientation en Silver ; pour l'analyse Gold, 1 705 paires bénévole–association–année positives, sans inventer des négatifs.
+3. Les associations sans aucun poste ne constituent pas une association+mission candidate ; les 102 associations ayant au moins un poste sont conservées dans le catalogue élargi **à titre exploratoire**, y compris les associations indiquées inactives. Leur statut doit être contrôlé par le conseiller avant toute utilisation réelle.
+4. Ne pas conclure de la déclaration `vehicule_personnel=1` que la personne a une catégorie particulière de permis : seul un droit de conduire générique est inféré par décision métier.
+5. Réévaluer les features dès réception du mapping des modes, puis concevoir une expérience loyale et le split train/validation/test. Ne pas créer de jeu de test sur de faux labels historiques.

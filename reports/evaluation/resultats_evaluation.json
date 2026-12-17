@@ -1,0 +1,431 @@
+{
+  "univers_candidats": "elargi",
+  "n_associations_univers": 102,
+  "positifs_hors_univers": 0,
+  "methode_selectionnee_sur_validation": "B1_type_mode_mobilite",
+  "metrique_selection": "recall_at_5",
+  "effectifs_split": {
+    "test": {
+      "decisions": 126,
+      "benevoles": 126,
+      "positifs": 252
+    },
+    "train": {
+      "decisions": 565,
+      "benevoles": 561,
+      "positifs": 1045
+    },
+    "validation": {
+      "decisions": 187,
+      "benevoles": 187,
+      "positifs": 408
+    }
+  },
+  "part_positifs_association_active_snapshot_par_split": {
+    "test": 0.9841,
+    "train": 0.8057,
+    "validation": 0.8971
+  },
+  "resultats": [
+    {
+      "methode": "B0_type_mode",
+      "split": "validation",
+      "n_decisions": 187,
+      "n_benevoles": 187,
+      "eligible_selection": true,
+      "note": "",
+      "recall_at_3": 0.16844919786096257,
+      "recall_norm_at_3": 0.17023172905525844,
+      "precision_obs_at_3": 0.10516934046345809,
+      "hit_at_3": 0.27807486631016043,
+      "ndcg_at_3": 0.14847646428301814,
+      "recall_at_5": 0.2624777183600713,
+      "recall_norm_at_5": 0.2624777183600713,
+      "precision_obs_at_5": 0.10695187165775401,
+      "hit_at_5": 0.43315508021390375,
+      "ndcg_at_5": 0.19638518252917497,
+      "recall_at_3_ic95": [
+        0.1278966131907308,
+        0.21615418894830657
+      ],
+      "recall_at_5_ic95": [
+        0.21256684491978609,
+        0.3114973262032086
+      ],
+      "couverture_associations_at_5": 0.9607843137254902,
+      "nb_associations_recommandees_at_5": 98,
+      "part_top5_associations_at_5": 0.1679144385026738,
+      "gini_expositions_at_5": 0.4617699486211597,
+      "diversite_domaines_intra_liste_at_5": 0.7957219251336899
+    },
+    {
+      "methode": "B1_type_mode_mobilite",
+      "split": "validation",
+      "n_decisions": 187,
+      "n_benevoles": 187,
+      "eligible_selection": true,
+      "note": "",
+      "recall_at_3": 0.18983957219251338,
+      "recall_norm_at_3": 0.19162210338680924,
+      "precision_obs_at_3": 0.11942959001782533,
+      "hit_at_3": 0.3155080213903743,
+      "ndcg_at_3": 0.16746953724992175,
+      "recall_at_5": 0.28119429590017825,
+      "recall_norm_at_5": 0.28119429590017825,
+      "precision_obs_at_5": 0.11336898395721924,
+      "hit_at_5": 0.4385026737967914,
+      "ndcg_at_5": 0.21356932708555068,
+      "recall_at_3_ic95": [
+        0.14348262032085563,
+        0.24064171122994651
+      ],
+      "recall_at_5_ic95": [
+        0.23082664884135473,
+        0.33645276292335113
+      ],
+      "couverture_associations_at_5": 0.9411764705882353,
+      "nb_associations_recommandees_at_5": 96,
+      "part_top5_associations_at_5": 0.17005347593582887,
+      "gini_expositions_at_5": 0.48599140190835693,
+      "diversite_domaines_intra_liste_at_5": 0.7871657754010695
+    },
+    {
+      "methode": "B2_plus_departement",
+      "split": "validation",
+      "n_decisions": 187,
+      "n_benevoles": 187,
+      "eligible_selection": true,
+      "note": "",
+      "recall_at_3": 0.19162210338680924,
+      "recall_norm_at_3": 0.19340463458110516,
+      "precision_obs_at_3": 0.12121212121212122,
+      "hit_at_3": 0.3155080213903743,
+      "ndcg_at_3": 0.16905286297701191,
+      "recall_at_5": 0.28119429590017825,
+      "recall_norm_at_5": 0.28119429590017825,
+      "precision_obs_at_5": 0.11336898395721923,
+      "hit_at_5": 0.44385026737967914,
+      "ndcg_at_5": 0.21429181731224428,
+      "recall_at_3_ic95": [
+        0.14705882352941177,
+        0.24153297682709446
+      ],
+      "recall_at_5_ic95": [
+        0.2285873440285205,
+        0.3342357397504456
+      ],
+      "couverture_associations_at_5": 0.9411764705882353,
+      "nb_associations_recommandees_at_5": 96,
+      "part_top5_associations_at_5": 0.1711229946524064,
+      "gini_expositions_at_5": 0.49207297892419,
+      "diversite_domaines_intra_liste_at_5": 0.7914438502673794
+    },
+    {
+      "methode": "B3_plus_diversite",
+      "split": "validation",
+      "n_decisions": 187,
+      "n_benevoles": 187,
+      "eligible_selection": true,
+      "note": "",
+      "recall_at_3": 0.18092691622103388,
+      "recall_norm_at_3": 0.18270944741532977,
+      "precision_obs_at_3": 0.11229946524064172,
+      "hit_at_3": 0.29411764705882354,
+      "ndcg_at_3": 0.16016542261676234,
+      "recall_at_5": 0.26960784313725494,
+      "recall_norm_at_5": 0.26960784313725494,
+      "precision_obs_at_5": 0.10267379679144382,
+      "hit_at_5": 0.41711229946524064,
+      "ndcg_at_5": 0.20315852006925025,
+      "recall_at_3_ic95": [
+        0.13635249554367201,
+        0.23039215686274508
+      ],
+      "recall_at_5_ic95": [
+        0.21433823529411763,
+        0.32264928698752227
+      ],
+      "couverture_associations_at_5": 0.9313725490196079,
+      "nb_associations_recommandees_at_5": 95,
+      "part_top5_associations_at_5": 0.20427807486631017,
+      "gini_expositions_at_5": 0.5116179091957639,
+      "diversite_domaines_intra_liste_at_5": 0.974331550802139
+    },
+    {
+      "methode": "DIAG_fuite_statut_snapshot",
+      "split": "validation",
+      "n_decisions": 187,
+      "n_benevoles": 187,
+      "eligible_selection": false,
+      "note": "fuite temporelle : statut au 09/10/2026",
+      "recall_at_3": 0.2629233511586453,
+      "recall_norm_at_3": 0.2647058823529412,
+      "precision_obs_at_3": 0.1639928698752228,
+      "hit_at_3": 0.40106951871657753,
+      "ndcg_at_3": 0.23140739027989643,
+      "recall_at_5": 0.3618538324420677,
+      "recall_norm_at_5": 0.3618538324420677,
+      "precision_obs_at_5": 0.14010695187165773,
+      "hit_at_5": 0.5347593582887701,
+      "ndcg_at_5": 0.27953580629876534,
+      "recall_at_3_ic95": [
+        0.21211007130124773,
+        0.31603163992869865
+      ],
+      "recall_at_5_ic95": [
+        0.3061274509803922,
+        0.41624331550802135
+      ],
+      "couverture_associations_at_5": 0.6666666666666666,
+      "nb_associations_recommandees_at_5": 68,
+      "part_top5_associations_at_5": 0.2962566844919786,
+      "gini_expositions_at_5": 0.6954283317605117,
+      "diversite_domaines_intra_liste_at_5": 0.9443850267379679
+    },
+    {
+      "methode": "REF_popularite_train",
+      "split": "validation",
+      "n_decisions": 187,
+      "n_benevoles": 187,
+      "eligible_selection": false,
+      "note": "nb de décisions positives par association, calculé sur le train uniquement",
+      "recall_at_3": 0.28775146422205244,
+      "recall_norm_at_3": 0.29411764705882354,
+      "precision_obs_at_3": 0.19607843137254902,
+      "hit_at_3": 0.5133689839572193,
+      "ndcg_at_3": 0.27010424468800187,
+      "recall_at_5": 0.42398777692895334,
+      "recall_norm_at_5": 0.42459893048128344,
+      "precision_obs_at_5": 0.17860962566844915,
+      "hit_at_5": 0.6417112299465241,
+      "ndcg_at_5": 0.33586353307737915,
+      "recall_at_3_ic95": [
+        0.24215367965367965,
+        0.33824006875477464
+      ],
+      "recall_at_5_ic95": [
+        0.37228004838298956,
+        0.48053857906799086
+      ],
+      "couverture_associations_at_5": 0.049019607843137254,
+      "nb_associations_recommandees_at_5": 5,
+      "part_top5_associations_at_5": 1.0,
+      "gini_expositions_at_5": 0.9509803921568627,
+      "diversite_domaines_intra_liste_at_5": 0.6
+    },
+    {
+      "methode": "REF_aleatoire_analytique",
+      "split": "validation",
+      "n_decisions": 187,
+      "n_benevoles": 187,
+      "eligible_selection": false,
+      "note": "Espérance exacte d'un tirage uniforme de k associations distinctes",
+      "recall_at_3": 0.029411764705882353,
+      "recall_norm_at_3": 0.03035545769109783,
+      "precision_obs_at_3": 0.0213903743315508,
+      "hit_at_3": 0.06315093793116335,
+      "recall_at_5": 0.049019607843137254,
+      "recall_norm_at_5": 0.049124462619272315,
+      "precision_obs_at_5": 0.0213903743315508,
+      "hit_at_5": 0.10358082819599856
+    },
+    {
+      "methode": "B1_type_mode_mobilite",
+      "split": "test",
+      "n_decisions": 126,
+      "n_benevoles": 126,
+      "eligible_selection": true,
+      "note": "",
+      "recall_at_3": 0.22486772486772486,
+      "recall_norm_at_3": 0.2275132275132275,
+      "precision_obs_at_3": 0.12698412698412698,
+      "hit_at_3": 0.3253968253968254,
+      "ndcg_at_3": 0.1989340139361372,
+      "recall_at_5": 0.32275132275132273,
+      "recall_norm_at_5": 0.32275132275132273,
+      "precision_obs_at_5": 0.11587301587301585,
+      "hit_at_5": 0.4603174603174603,
+      "ndcg_at_5": 0.24655309605656683,
+      "recall_at_3_ic95": [
+        0.16468253968253968,
+        0.2883597883597883
+      ],
+      "recall_at_5_ic95": [
+        0.25593584656084656,
+        0.39224537037037027
+      ],
+      "couverture_associations_at_5": 0.9509803921568627,
+      "nb_associations_recommandees_at_5": 97,
+      "part_top5_associations_at_5": 0.1746031746031746,
+      "gini_expositions_at_5": 0.4741363211951447,
+      "diversite_domaines_intra_liste_at_5": 0.7730158730158729
+    },
+    {
+      "methode": "DIAG_fuite_statut_snapshot",
+      "split": "test",
+      "n_decisions": 126,
+      "n_benevoles": 126,
+      "eligible_selection": false,
+      "note": "fuite temporelle : statut au 09/10/2026",
+      "recall_at_3": 0.3346560846560847,
+      "recall_norm_at_3": 0.3373015873015874,
+      "precision_obs_at_3": 0.201058201058201,
+      "hit_at_3": 0.48412698412698413,
+      "ndcg_at_3": 0.3067012732773954,
+      "recall_at_5": 0.4543650793650793,
+      "recall_norm_at_5": 0.4543650793650793,
+      "precision_obs_at_5": 0.1682539682539682,
+      "hit_at_5": 0.6428571428571429,
+      "ndcg_at_5": 0.3630379619985479,
+      "recall_at_3_ic95": [
+        0.2665343915343915,
+        0.40543981481481484
+      ],
+      "recall_at_5_ic95": [
+        0.3862103174603175,
+        0.5244874338624338
+      ],
+      "couverture_associations_at_5": 0.6666666666666666,
+      "nb_associations_recommandees_at_5": 68,
+      "part_top5_associations_at_5": 0.29365079365079366,
+      "gini_expositions_at_5": 0.6845315904139434,
+      "diversite_domaines_intra_liste_at_5": 0.9428571428571428
+    },
+    {
+      "methode": "REF_popularite_train",
+      "split": "test",
+      "n_decisions": 126,
+      "n_benevoles": 126,
+      "eligible_selection": false,
+      "note": "nb de décisions positives par association, calculé sur le train uniquement",
+      "recall_at_3": 0.333994708994709,
+      "recall_norm_at_3": 0.3373015873015874,
+      "precision_obs_at_3": 0.21693121693121692,
+      "hit_at_3": 0.5396825396825397,
+      "ndcg_at_3": 0.32252271304436336,
+      "recall_at_5": 0.5416666666666667,
+      "recall_norm_at_5": 0.5416666666666667,
+      "precision_obs_at_5": 0.20634920634920634,
+      "hit_at_5": 0.7380952380952381,
+      "ndcg_at_5": 0.4205787189470942,
+      "recall_at_3_ic95": [
+        0.276438492063492,
+        0.40082671957671956
+      ],
+      "recall_at_5_ic95": [
+        0.47089947089947093,
+        0.6111111111111112
+      ],
+      "couverture_associations_at_5": 0.049019607843137254,
+      "nb_associations_recommandees_at_5": 5,
+      "part_top5_associations_at_5": 1.0,
+      "gini_expositions_at_5": 0.9509803921568627,
+      "diversite_domaines_intra_liste_at_5": 0.5999999999999996
+    },
+    {
+      "methode": "REF_aleatoire_analytique",
+      "split": "test",
+      "n_decisions": 126,
+      "n_benevoles": 126,
+      "eligible_selection": false,
+      "note": "Espérance exacte d'un tirage uniforme de k associations distinctes",
+      "recall_at_3": 0.02941176470588235,
+      "recall_norm_at_3": 0.029723000311235606,
+      "precision_obs_at_3": 0.019607843137254895,
+      "hit_at_3": 0.05804910743175156,
+      "recall_at_5": 0.049019607843137254,
+      "recall_norm_at_5": 0.049019607843137254,
+      "precision_obs_at_5": 0.019607843137254895,
+      "hit_at_5": 0.09547194682119939
+    }
+  ],
+  "differences_appariees_validation": {
+    "B0_type_mode_moins_B1_type_mode_mobilite_recall_at_3_validation": {
+      "diff": -0.0213903743315508,
+      "ic95": [
+        -0.03834670231729055,
+        -0.00623885918003565
+      ]
+    },
+    "B0_type_mode_moins_B1_type_mode_mobilite_recall_at_5_validation": {
+      "diff": -0.01871657754010695,
+      "ic95": [
+        -0.03834670231729055,
+        -0.0008912655971479496
+      ]
+    },
+    "B2_plus_departement_moins_B1_type_mode_mobilite_recall_at_3_validation": {
+      "diff": 0.0017825311942959,
+      "ic95": [
+        -0.0035650623885918,
+        0.0089126559714795
+      ]
+    },
+    "B2_plus_departement_moins_B1_type_mode_mobilite_recall_at_5_validation": {
+      "diff": 0.0,
+      "ic95": [
+        -0.0053475935828877,
+        0.0053475935828877
+      ]
+    },
+    "B3_plus_diversite_moins_B1_type_mode_mobilite_recall_at_3_validation": {
+      "diff": -0.008912655971479501,
+      "ic95": [
+        -0.026737967914438502,
+        0.008021390374331552
+      ]
+    },
+    "B3_plus_diversite_moins_B1_type_mode_mobilite_recall_at_5_validation": {
+      "diff": -0.011586452762923354,
+      "ic95": [
+        -0.0490307486631016,
+        0.02362967914438502
+      ]
+    },
+    "DIAG_fuite_statut_snapshot_moins_B1_type_mode_mobilite_recall_at_3_validation": {
+      "diff": 0.07308377896613191,
+      "ic95": [
+        0.03296568627450981,
+        0.11319073083778965
+      ]
+    },
+    "DIAG_fuite_statut_snapshot_moins_B1_type_mode_mobilite_recall_at_5_validation": {
+      "diff": 0.08065953654188948,
+      "ic95": [
+        0.037867647058823534,
+        0.12434269162210337
+      ]
+    }
+  },
+  "differences_appariees_test": {
+    "B1_type_mode_mobilite_moins_REF_popularite_train_recall_at_3_test": {
+      "diff": -0.10912698412698413,
+      "ic95": [
+        -0.20770502645502645,
+        -0.014533730158730164
+      ]
+    },
+    "B1_type_mode_mobilite_moins_REF_popularite_train_recall_at_5_test": {
+      "diff": -0.2189153439153439,
+      "ic95": [
+        -0.31415343915343913,
+        -0.11835317460317463
+      ]
+    },
+    "B1_type_mode_mobilite_moins_DIAG_fuite_statut_snapshot_recall_at_3_test": {
+      "diff": -0.10978835978835978,
+      "ic95": [
+        -0.15744047619047616,
+        -0.06746031746031746
+      ]
+    },
+    "B1_type_mode_mobilite_moins_DIAG_fuite_statut_snapshot_recall_at_5_test": {
+      "diff": -0.1316137566137566,
+      "ic95": [
+        -0.18584656084656082,
+        -0.08265542328042332
+      ]
+    }
+  },
+  "avertissement": "Résultats EXPÉRIMENTAUX sur données historiques : taux de retrouvement des associations proposées par les conseillers, sous l'hypothèse non vérifiable que les 102 associations du catalogue 09/10/2026 étaient disponibles. Ce n'est pas une performance de production."
+}

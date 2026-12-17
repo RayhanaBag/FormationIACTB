@@ -1,0 +1,65 @@
+# =====================================================================
+# CTB - Baseline de classement explicable des associations
+# ---------------------------------------------------------------------
+# STATUT : HYPOTHESES EXPERIMENTALES. Aucune de ces pondérations n'est une
+# décision métier validée par le CTB (décision n°1 du 17/12/2026 : aucun critère
+# type/mode/domaine/public n'a de priorité fixe validée).
+# Toute modification doit être tracée dans docs/architecture/journal_decisions.md.
+# =====================================================================
+version: baseline_metier_v1
+statut: HYPOTHESE_EXPERIMENTALE_NON_VALIDEE_PAR_LE_METIER
+
+poids:
+  # Type et mode : même poids, car aucune priorité n'est validée entre eux (règle 1).
+  type_match: 1.0
+  mode_match: 1.0
+  # Compatibilité permis/véhicule : bonus si l'exigence du poste est absente ou
+  # satisfaite (permis effectif = permis déclaré OU véhicule déclaré, règle 2).
+  # Jamais une exclusion : un poste incompatible reste classable.
+  mobilite_compatible: 0.5
+  # Même département connu (aujourd'hui seulement '31') : signal positif de proximité,
+  # pas une distance. Département inconnu => 0 (neutre), jamais pénalisé (règle 7).
+  meme_departement: 0.5
+  # Statut au snapshot du 09/10/2026 (poste ET association actifs). Utilisé UNIQUEMENT
+  # en mode production comme indice faible ; INTERDIT en évaluation historique
+  # (fuite temporelle démontrée dans reports/evaluation).
+  statut_snapshot_actif: 0.25
+
+diversite:
+  # Une seule mission par association (règle 9) : garantie structurellement.
+  # Pénalité gloutonne appliquée à une association dont le domaine figure déjà
+  # dans la liste. Hypothèse non validée (aucun quota de diversité validé).
+  penalite_domaine_repete: 0.25
+
+liste:
+  k_min: 3
+  k_max: 5
+
+departage:
+  # Départage pseudo-aléatoire reproductible : sha256(graine|benevole|association).
+  # Évite qu'un identifiant arbitraire serve de mesure de pertinence.
+  graine: "ctb-2026-12-17"
+
+production:
+  # Catalogue utilisé pour l'exemple de recommandation actuelle :
+  #  - associations_actives_tous_postes : associations actives au 09/10/2026, tous leurs
+  #    postes (y compris non ouverts, règle 3) -> 53 associations
+  #  - elargi : 102 associations ayant au moins un poste, quel que soit leur statut
+  catalogue: associations_actives_tous_postes
+  utiliser_statut_snapshot: true
+
+evaluation:
+  # Univers de candidats : toutes les associations ayant au moins un poste (102),
+  # sans filtre de statut (statut = photo du 09/10/2026, inconnu à la date de décision).
+  catalogue: elargi
+  utiliser_statut_snapshot: false
+  split:
+    # Affectation par bénévole selon l'année de sa PREMIÈRE orientation : tous les
+    # événements d'un même bénévole restent dans le même ensemble.
+    train_annees: [2022, 2023, 2024]
+    validation_annees: [2025]
+    test_annees: [2026]
+  ks: [3, 5]
+  bootstrap_iterations: 1000
+  bootstrap_graine: 20261217
+  metrique_selection: recall_at_5

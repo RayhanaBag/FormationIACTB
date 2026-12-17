@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctb"
+version = "0.2.0"
+description = "CTB - aide a la recommandation de missions de benevolat (TP formation IA) : Bronze -> Silver -> Gold, features, baseline explicable, evaluation."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pandas>=2.0",
+  "numpy>=1.26",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "matplotlib>=3.8",
+  "nbformat>=5.9",
+  "nbconvert>=7.0",
+  "ipykernel>=6.0",
+  "dvc>=3.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["slow: tests sur données réelles complètes (quelques secondes)"]

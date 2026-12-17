@@ -1,0 +1,5 @@
+outs:
+- md5: 063bfff090306fd12224f438cb854e2e
+  size: 40825
+  hash: md5
+  path: postes.csv

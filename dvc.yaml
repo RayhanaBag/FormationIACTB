@@ -1,0 +1,114 @@
+# Pipeline CTB Bronze -> Silver -> Gold -> baseline -> évaluation
+# Exécution (PowerShell, venv activé) : .\.venv\Scripts\Activate.ps1 ; dvc repro
+# Les sources Bronze sont suivies par les fichiers data/bronze/*.dvc (dvc add), jamais modifiées.
+# Sorties `cache: false` : petits rapports agrégés versionnés par Git ; autres sorties : cache DVC (local).
+stages:
+  silver:
+    cmd: python scripts/build_bronze_silver.py && python scripts/integrer_referentiels.py
+    deps:
+      - data/bronze/benevoles.csv
+      - data/bronze/associations.csv
+      - data/bronze/postes.csv
+      - data/bronze/orientations.csv
+      - data/bronze/parametres
+      - scripts/build_bronze_silver.py
+      - scripts/integrer_referentiels.py
+    outs:
+      - data/silver
+      - data/bronze/manifest.json:
+          cache: false
+      - reports/quality_checks.json:
+          cache: false
+      - reports/04_validation_referentiels.json:
+          cache: false
+
+  qualite_bronze_silver:
+    cmd: python scripts/quality_report_bronze_silver.py
+    deps:
+      - data/bronze/benevoles.csv
+      - data/bronze/associations.csv
+      - data/bronze/postes.csv
+      - data/bronze/orientations.csv
+      - data/bronze/parametres
+      - data/bronze/manifest.json
+      - data/silver/ctb_silver.sqlite
+      - scripts/quality_report_bronze_silver.py
+    outs:
+      - reports/05_qualite_bronze_silver.json:
+          cache: false
+      - reports/05_qualite_bronze_silver.md:
+          cache: false
+
+  gold_prototype:
+    cmd: python scripts/build_gold_prototype.py && python scripts/check_outputs.py
+    deps:
+      - data/silver/ctb_silver.sqlite
+      - scripts/build_gold_prototype.py
+      - scripts/geo_departement.py
+      - scripts/check_outputs.py
+    outs:
+      - data/gold/choix_observes_positifs.csv
+      - data/gold/candidats_snapshot_sans_labels.csv
+      - data/gold/candidats_associations_actives_tous_postes.csv
+      - data/gold/candidats_catalogue_elargi_non_filtres.csv
+      - data/gold/prototype_metadata.json:
+          cache: false
+
+  gold_canonique:
+    cmd: python scripts/build_gold_canonique.py
+    deps:
+      - data/silver/ctb_silver.sqlite
+      - scripts/build_gold_canonique.py
+      - scripts/geo_departement.py
+      - src/ctb/features
+      - src/ctb/silver.py
+      - src/ctb/geo.py
+      - src/ctb/utils.py
+    params:
+      - configs/ranking.yaml:
+          - departage
+          - evaluation.split
+    outs:
+      - data/gold/canonique
+      - docs/dictionnaires/dictionnaire_features.md:
+          cache: false
+
+  baseline:
+    cmd: python scripts/run_baseline.py
+    deps:
+      - data/silver/ctb_silver.sqlite
+      - scripts/run_baseline.py
+      - src/ctb/ranking
+      - src/ctb/features
+    params:
+      - configs/ranking.yaml:
+          - poids
+          - diversite
+          - liste
+          - production
+    outs:
+      - outputs/recommandations_baseline.csv
+      - outputs/exemples_classement.md
+      - reports/baseline/resume_baseline.json:
+          cache: false
+
+  evaluation:
+    cmd: python scripts/evaluate_baseline.py
+    deps:
+      - data/silver/ctb_silver.sqlite
+      - data/gold/canonique
+      - scripts/evaluate_baseline.py
+      - src/ctb/evaluation
+      - src/ctb/ranking
+    params:
+      - configs/ranking.yaml:
+          - poids
+          - diversite
+          - evaluation
+    outs:
+      - reports/evaluation/metriques_par_decision.csv
+      - reports/evaluation/metriques.csv:
+          cache: false
+    metrics:
+      - reports/evaluation/resultats_evaluation.json:
+          cache: false
